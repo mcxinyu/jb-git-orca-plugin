@@ -14794,10 +14794,11 @@ window.Git.ICONS = window.Git.ICONS_DARK;
       C.remember(message);
       paths.forEach((p) => S.included.delete(p));
       S.amend = false; S.amendInfo = null; S.saved = ''; S.savedKept = null; S.error = null; S.mergeMessage = null; S.underMerge = null;
-      // IntelliJ keeps the committed message in the field (A §3.6 E, §3.8 step 7; "Clear initial commit message" is off by
-      // default); typing or picking from Commit Message History replaces it, and a message git prepares later (a squash
-      // merge, cherry-pick -n) replaces it as long as it was not edited (S.kept)
-      if (S.message.replace(/\s+$/, '') === message) S.kept = S.message;
+      // This fork clears the field after a successful commit (unlike IntelliJ's default of keeping the committed
+      // message): nothing is kept as the user's draft, and a message git prepares later (a squash merge,
+      // cherry-pick -n) replaces an empty field normally.
+      C.setMessage('');
+      S.kept = null;
       C.refresh();
       return res;
     });
