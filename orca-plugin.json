@@ -9,10 +9,10 @@
   "license": "MIT",
   "repository": "https://github.com/mcxinyu/jb-git-orca-plugin",
   "icon": "hosts/orca/icons/git.png",
-  "cover": { "path": "hosts/orca/media/cover.webp", "alt": "The commit graph of the Git panel's Log with coloured branch lanes and ref labels, beside the Commit panel's ticked local changes" },
+  "cover": { "path": "hosts/orca/media/cover.webp", "alt": "The commit graph of the Log panel with coloured branch lanes and ref labels, beside the Commit panel's ticked local changes" },
   "screenshots": [
-    { "path": "hosts/orca/media/sidebar.webp", "alt": "Right sidebar panels: Commit with changes ticked and a message; Git with the Log and a selected commit's files; Git with its Branches drawer", "caption": "Commit and Git panels in the right sidebar" },
-    { "path": "hosts/orca/media/diff-tab.webp", "alt": "A commit's change to a TypeScript file, side by side, in a tab of Orca's center area opened from the Git panel", "caption": "A diff opens as a tab in the center" },
+    { "path": "hosts/orca/media/sidebar.webp", "alt": "Right sidebar panels: Commit with changes ticked and a message; Log with the commit history and a selected commit's files; Log with its Branches drawer", "caption": "Commit and Log panels in the right sidebar" },
+    { "path": "hosts/orca/media/diff-tab.webp", "alt": "A commit's change to a TypeScript file, side by side, in a tab of Orca's center area opened from the Log panel", "caption": "A diff opens as a tab in the center" },
     { "path": "hosts/orca/media/stash.webp", "alt": "Right sidebar Commit panel: the Stash tab with two stashes and one's files; the Worktrees list; a linked worktree shown with Back", "caption": "Stash tab and worktrees in the Commit panel" }
   ],
   "engines": { "orca": ">=1.4.248" },
@@ -25,7 +25,7 @@
   "contributes": {
     "panels": [
       { "id": "commit", "title": "Commit", "icon": "check", "entry": "hosts/orca/panels/commit.html", "ui": "html" },
-      { "id": "log", "title": "Git", "icon": "branch", "entry": "hosts/orca/panels/log.html", "ui": "html" }
+      { "id": "log", "title": "Log", "icon": "branch", "entry": "hosts/orca/panels/log.html", "ui": "html" }
     ],
     "customEditors": [
       { "id": "view", "title": "JB Git", "extensions": [".gitpanel"], "entry": "hosts/orca/panels/editor.html", "priority": "default", "icon": "hosts/orca/icons/git.png" }
@@ -34,7 +34,7 @@
       { "id": "git", "title": "Git", "extension": ".gitpanel", "icon": "hosts/orca/icons/git.png" }
     ],
     "commands": [
-      { "id": "showGitPanel", "title": "JB Git: Show Git Panel", "when": "workspace" }
+      { "id": "showGitPanel", "title": "JB Git: Show Log Panel", "when": "workspace" }
     ],
     "events": [
       { "on": "workspace.changed" }

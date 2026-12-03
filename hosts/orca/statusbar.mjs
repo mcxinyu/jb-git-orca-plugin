@@ -104,7 +104,7 @@ export function describe(snap, job) {
     tips.unshift(j);
   } else if (words.length) text = [label].concat(words).join(' · ');
   else text = [label, changes ? '*' + changes + plus : null].concat(symbols).filter(Boolean).join(' ');
-  const tooltip = PRODUCT.name + ': ' + tips.join('. ') + '. Click to show the Git panel.';
+  const tooltip = PRODUCT.name + ': ' + tips.join('. ') + '. Click to show the Log panel.';
   return { text: cut(text, TEXT_MAX), tone, tooltip: cut(oneLine(tooltip), TOOLTIP_MAX) };
 }
 

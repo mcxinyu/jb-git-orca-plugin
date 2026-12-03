@@ -45,7 +45,7 @@ Needs Orca 1.4.248 or newer and `git` on the `PATH`. Developed and tested on mac
   days and Restore puts it back; Smart Checkout's own stash is put back by its id, never another session's.
 - **Status bar**: the focused workspace's branch, its number of local changes and the commits to push and pull
   (`feature/x *5 ↑2 ↓1`), what runs (`Pushing… 42%`) and a merge, rebase or conflict in progress in the warning colour.
-  Click it (or run "JB Git: Show Git Panel") to bring up the Git panel in the right sidebar.
+  Click it (or run "JB Git: Show Log Panel") to bring up the Log panel in the right sidebar.
 - **Report a Problem**: in the ⋮ menu at the top right of each panel. It shows what the report carries (versions, the
   plugin's own log of its calls, errors and timings, and how Orca describes the focused workspace as kinds and
   counts; no folder, project, branch or file name), takes your own
@@ -86,7 +86,7 @@ merge. This plugin asks first, and when told to go on it moves the file's conten
   When several workspaces share a name (every project's main worktree is called `main`) and Orca does not say which
   one is focused, the ids of their terminals are read to tell them apart; no terminal content is read.
 - `workspace:write`: only to open a file or a diff tab in Orca's editor area.
-- One status bar item and one command ("JB Git: Show Git Panel"); with a status bar item, Orca keeps the
+- One status bar item and one command ("JB Git: Show Log Panel"); with a status bar item, Orca keeps the
   plugin's worker running while the plugin is enabled. The click runs Orca's own command-line tool
   (`orca plugin open … --panel log`) to show the panel.
 

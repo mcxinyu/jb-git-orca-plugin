@@ -21,14 +21,14 @@ orca plugin install mcxinyu/jb-git-orca-plugin
 ## 功能
 
 - **Commit** 面板（右侧边栏）：本地改动树（含未跟踪文件）、差异预览、提交、修补提交（amend）、提交并推送、回滚。把文件在“未跟踪文件”和“改动”之间拖动，可将其加入或移出暂存。
-- **Git** 面板（右侧边栏）：带提交图的 Log、筛选、提交详情与改动文件，以及分支面板。检出、新建分支、合并、变基、交互式变基、拣选（cherry-pick）、还原（revert）、重置、改写提交说明（reword）、压缩（squash）、fetch、pull、push。布局会随面板宽度自适应（单栏、双栏，或 IntelliJ 的三栏）。
+- **Log** 面板（右侧边栏）：带提交图的 Log、筛选、提交详情与改动文件，以及分支面板。检出、新建分支、合并、变基、交互式变基、拣选（cherry-pick）、还原（revert）、重置、改写提交说明（reword）、压缩（squash）、fetch、pull、push。布局会随面板宽度自适应（单栏、双栏，或 IntelliJ 的三栏）。
 - **中心标签页**：diff、某个版本的文件、文件历史、比较，或某个版本的仓库，会在 Orca 中央区域作为标签页打开。“+ ▸ Git” 会把整个工具窗口作为一个标签页打开。
 - **冲突**：冲突对话框和三栏合并工具。未完成的合并、变基或拣选会始终显示，且始终可以中止。
 - **标注**（blame）：在文件视图中显示，并会在你点击的那一行末尾显示行内 blame。
 - **Console**：插件执行的每一条 `git` 命令，按原样显示。
 - **Worktree（工作树）**：当仓库有多个工作树时（例如每个 agent 会话一个），面板头部会有一个小标签（“PR”及其数量），列出它们各自的 branch 及改动数量。选择其中一个即可在同一面板中查看其改动和 Log，而无需检出任何内容；会有一条提示条标明它，并可带你返回。它的 diff 也会在中心标签页中打开，并注明所显示的工作树。
 - **Stash（暂存）**：IntelliJ 的 Stash 对话框（Git ▸ Stash Changes…）以及 Commit 旁的 Stash 标签页，可查看每个 stash 的文件、差异，以及 Apply、Pop、Unstash…（也可作为新分支）、Drop 和 Clear。被 Drop 或 Clear 的 stash 会保留 14 天，可用 Restore 恢复；Smart Checkout 自身的 stash 会按其 id 放回，绝不会用其他会话的。
-- **状态栏**：当前聚焦工作区的 branch、本地改动数量以及待推送和待拉取的提交（`feature/x *5 ↑2 ↓1`）、正在进行的操作（`Pushing… 42%`），以及以警告色显示的进行中的合并、变基或冲突。点击它（或运行 “JB Git: Show Git Panel”）即可调出右侧边栏中的 Git 面板。
+- **状态栏**：当前聚焦工作区的 branch、本地改动数量以及待推送和待拉取的提交（`feature/x *5 ↑2 ↓1`）、正在进行的操作（`Pushing… 42%`），以及以警告色显示的进行中的合并、变基或冲突。点击它（或运行 “JB Git: Show Log Panel”）即可调出右侧边栏中的 Log 面板。
 - **报告问题**：位于每个面板右上角的 ⋮ 菜单中。它会显示报告内容包含什么（版本、插件自身对其调用的日志、错误与耗时，以及 Orca 如何以种类和计数描述聚焦工作区；不含文件夹、项目、分支或文件名），让你在下方填写自己的描述，并打开本仓库在 GitHub 的新建 issue 页面并预填内容，或复制文本。在 macOS 上，它还可截屏，最多六张（拖到对话框、点击选择文件，或粘贴一张），并将它们作为一张图片放到你的剪贴板，以便粘贴到该页面。在你于该页面提交前，不会发送任何内容。
 - **更新**：当有新版本发布时，⋮ 按钮会显示一个圆点，其菜单中会出现一行 “Update to …”。当你的版本存在某个由新版本修复的严重问题时，会弹出一个对话框提示你更新，每天最多一次。不会有任何锁定：“Later” 会关闭它，面板照常工作。
 - 默认英文（未做选择时会跟随 Orca 的界面语言）；可在每个面板右上角的 ⋮ 菜单中选择 Türkçe 和简体中文，该菜单也会显示已安装的版本。
@@ -49,7 +49,7 @@ orca plugin install mcxinyu/jb-git-orca-plugin
 - `trusted-worker`：引擎在独立的 Node.js 进程中以你的用户身份运行 `git`。
 - `workspace:read`：哪个工作区处于聚焦、工作区及其文件夹列表，以及它们的更改事件。当多个工作区同名（每个项目的主工作树都叫 `main`）而 Orca 未指明哪个处于聚焦时，会读取其终端 id 以区分它们；不读取任何终端内容。
 - `workspace:write`：仅用于在 Orca 编辑区打开文件或 diff 标签页。
-- 一个状态栏条目和一个命令（“JB Git: Show Git Panel”）；有了状态栏条目，Orca 会在插件启用期间保持插件的 worker 运行。点击会运行 Orca 自身的命令行工具（`orca plugin open … --panel log`）来显示该面板。
+- 一个状态栏条目和一个命令（“JB Git: Show Log Panel”）；有了状态栏条目，Orca 会在插件启用期间保持插件的 worker 运行。点击会运行 Orca 自身的命令行工具（`orca plugin open … --panel log`）来显示该面板。
 
 网络：`git` 与你的远程仓库之间的通信，以及插件自身的一次请求。启动时以及每 6 小时，它会从本仓库读取一个小文件（`https://raw.githubusercontent.com/mcxinyu/jb-git-orca-plugin/updates/versions.json`），以了解最新版本以及仍应使用的最旧版本。该请求不携带关于你、你的机器或你的仓库的任何信息：无标识符、无查询参数、固定 User-Agent。没有网络时不会发生任何变化。“Update Now” 会为本插件运行 Orca 自身的 `orca plugin update`。“Report a Problem” 会在你点击时于浏览器中打开一个页面（插件打开网站前 Orca 会询问一次）；插件本身不发送任何内容。你添加到报告中的截图（macOS）会在该页面打开时通过系统的 `osascript` 放到你的剪贴板，供你粘贴到该页面；它会在 `~/.config/git-panel/report/` 下作为一个文件保留至多两分钟。
 
