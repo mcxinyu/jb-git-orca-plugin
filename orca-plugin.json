@@ -1,13 +1,13 @@
 {
   "manifestVersion": 2,
   "execution": "trusted-worker",
-  "id": "git-panel",
-  "name": "Hay Git",
-  "version": "0.1.14",
+  "id": "jb-git-panel",
+  "name": "JB Git",
+  "version": "0.2.0",
   "description": "IntelliJ IDEA-style Git: commit, Log graph, diffs and blame.",
-  "author": { "name": "Hay Git" },
+  "author": { "name": "JB Git" },
   "license": "MIT",
-  "repository": "https://github.com/omerfarukgzr/orca-git-plugin",
+  "repository": "https://github.com/mcxinyu/jb-git-orca-plugin",
   "icon": "hosts/orca/icons/git.png",
   "cover": { "path": "hosts/orca/media/cover.webp", "alt": "The commit graph of the Git panel's Log with coloured branch lanes and ref labels, beside the Commit panel's ticked local changes" },
   "screenshots": [
@@ -28,19 +28,19 @@
       { "id": "log", "title": "Git", "icon": "branch", "entry": "hosts/orca/panels/log.html", "ui": "html" }
     ],
     "customEditors": [
-      { "id": "view", "title": "Hay Git", "extensions": [".gitpanel"], "entry": "hosts/orca/panels/editor.html", "priority": "default", "icon": "hosts/orca/icons/git.png" }
+      { "id": "view", "title": "JB Git", "extensions": [".gitpanel"], "entry": "hosts/orca/panels/editor.html", "priority": "default", "icon": "hosts/orca/icons/git.png" }
     ],
     "newFiles": [
       { "id": "git", "title": "Git", "extension": ".gitpanel", "icon": "hosts/orca/icons/git.png" }
     ],
     "commands": [
-      { "id": "showGitPanel", "title": "Hay Git: Show Git Panel", "when": "workspace" }
+      { "id": "showGitPanel", "title": "JB Git: Show Git Panel", "when": "workspace" }
     ],
     "events": [
       { "on": "workspace.changed" }
     ],
     "statusBarItems": [
-      { "id": "repository", "text": "Git", "icon": "branch", "tooltip": "Hay Git: the repository of the focused workspace", "command": "showGitPanel" }
+      { "id": "repository", "text": "Git", "icon": "branch", "tooltip": "JB Git: the repository of the focused workspace", "command": "showGitPanel" }
     ]
   }
 }

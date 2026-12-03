@@ -10,10 +10,10 @@
   'use strict';
   // The product name a user reads under Orca and the prefix of the panels' localStorage keys (hosts/orca/README.md
   // "Identity"; the worker's are in product.mjs). Handed to the UI before it loads (ui/host/product.js lists the fields).
-  const PRODUCT = 'Hay Git';
+  const PRODUCT = 'JB Git';
   const STORAGE_PREFIX = 'git-panel:';
   // where a problem report goes: the new-issue page of the plugin's public repository (orca-plugin.json `repository`)
-  const ISSUES = 'https://github.com/omerfarukgzr/orca-git-plugin/issues/new';
+  const ISSUES = 'https://github.com/mcxinyu/jb-git-orca-plugin/issues/new';
   // (ui/git/report.js fills that page from `title` and `body`: how the link is spelled and how long it may be is there)
   const pre = (window.Git = window.Git || {});
   pre.host = Object.assign(pre.host || {}, { product: PRODUCT, storagePrefix: STORAGE_PREFIX });

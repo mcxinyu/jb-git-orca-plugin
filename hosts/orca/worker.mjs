@@ -10,7 +10,7 @@
 //   note                                             a panel's diagnostics line for the plugin log (panel.js)
 //   tab.open · tab.current                           a diff in Orca's center area (tab.mjs)
 //   centre.beat · centre.state                       whether a diff shows there now (tab.mjs, ui/git/centre.js)
-// The product is "Hay Git" here (product.mjs): the engine keeps its settings in ~/.config/git-panel (GIT_PANEL_HOME
+// The product is "JB Git" here (product.mjs): the engine keeps its settings in ~/.config/git-panel (GIT_PANEL_HOME
 // overrides it, tests pass `opts.home`) and its files in <git dir>/git-panel/; its log on disk in <home>/log/.
 // The status bar item (statusbar.mjs) and its command `showGitPanel` (showpanel.mjs): Orca keeps a worker with status
 // bar items running while the plugin is enabled; the item follows `workspace.changed` (contributes.events).
@@ -244,7 +244,7 @@ export function start(orca, opts = {}) {
     if (status) status.refocus();
     return out;
   });
-  // Troubleshooting (`orca plugin dev request local.git-panel workspace.raw`): what Orca itself says about the focus.
+  // Troubleshooting (`orca plugin dev request local.jb-git-panel workspace.raw`): what Orca itself says about the focus.
   handle('workspace.raw', async () => {
     const out = {};
     try { out.context = await orca.host.call('workspace.readContext', {}); } catch (e) { out.contextError = String((e && e.code) || e); }

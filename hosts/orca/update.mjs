@@ -2,8 +2,8 @@
 // "Updates"). The promise (the owner, 18 Nov 2026): once a release is out, the Options button (⋮) says so, and its
 // Update Now brings the newest release without opening anything else.
 // Which release is the newest comes from Orca's community catalog itself, not from a file written by hand: its
-// `status.json` names, per repository, the release it lists (`"omerfarukgzr/orca-git-plugin": { "state": "listed",
-// "ref": "refs/tags/omerfarukgzr/orca-git-plugin/0.1.12" }`), written in the same commit as the catalog Orca
+// `status.json` names, per repository, the release it lists (`"mcxinyu/jb-git-orca-plugin": { "state": "listed",
+// "ref": "refs/tags/mcxinyu/jb-git-orca-plugin/0.1.12" }`), written in the same commit as the catalog Orca
 // installs from. A release the catalog does not list yet shows nothing: Update Now (`orca plugin update`, which
 // refreshes that catalog first) could not install it. Measured 18 Nov 2026: 0.1.12 was listed hours after its tag,
 // 0.1.11 never (0.1.12 came first).
@@ -20,12 +20,12 @@
 import https from 'node:https';
 import { spawn } from 'node:child_process';
 
-export const CHANNEL_URL = 'https://raw.githubusercontent.com/omerfarukgzr/orca-git-plugin/updates/versions.json';
+export const CHANNEL_URL = 'https://raw.githubusercontent.com/mcxinyu/jb-git-orca-plugin/updates/versions.json';
 export const CHECK_EVERY_MS = 6 * 60 * 60 * 1000;
 export const RETRY_AFTER_MS = 10 * 60 * 1000;      // after a read that did not get through (offline, a timeout, 5xx)
 export const NOTE_MAX = 200;
 export const BODY_MAX = 16 * 1024;
-export const REPOSITORY = 'omerfarukgzr/orca-git-plugin';
+export const REPOSITORY = 'mcxinyu/jb-git-orca-plugin';
 export const CATALOG_STATUS_URL = 'https://raw.githubusercontent.com/stablyai/orca-community-plugins/main/status.json';
 export const CATALOG_MAX = 2 * 1024 * 1024;        // 94 KB on 18 Nov 2026, for every plugin of the catalog
 export const UPDATE_TIMEOUT_MS = 240000;   // Orca downloads the catalog first (30–90 s measured)
