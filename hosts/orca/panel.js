@@ -32,6 +32,28 @@
   if (!files) { say(PRODUCT + ': hosts/orca/ui-files.js is missing'); return; }
   if (document.body) document.body.classList.add('g-root');
 
+  // The stylesheets injected below start with the dark palette (:root in css/tokens.css); :root[data-git-light]
+  // selects the light one. git/workbench.js writes that attribute only when it boots, after this frame has already
+  // connected to the worker and resolved the workspace, so a light page was painted dark first and then repainted.
+  // Write the choice now, before the stylesheets are added, so the first paint already has the right colours.
+  // Keep this in step with host/orca.js applyTheme() and workbench.js F.scheme()/F.skinName().
+  (function earlyTheme() {
+    const root = document.documentElement;
+    const query = new URLSearchParams(location.search);
+    const stored = (key) => { try { return JSON.parse(localStorage.getItem(STORAGE_PREFIX + key)); } catch (e) { return undefined; } };
+    let theme = query.get('theme');
+    if (theme !== 'light' && theme !== 'dark') theme = stored('theme');
+    if (theme !== 'light' && theme !== 'dark') {
+      let host = root.classList.contains('light') ? 'light' : root.classList.contains('dark') ? 'dark' : '';
+      if (!host) { try { host = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches ? 'light' : 'dark'; } catch (e) { host = 'dark'; } }
+      theme = host;
+    }
+    if (theme === 'light') root.dataset.gitLight = ''; else delete root.dataset.gitLight;
+    let skin = query.get('skin');
+    if (skin !== 'intellij' && skin !== 'default') skin = stored('skin');
+    if (skin === 'intellij') root.dataset.gitSkin = 'intellij'; else delete root.dataset.gitSkin;
+  })();
+
   // Orca's frame refuses part of a big burst of file requests (seen in the real app: one of ~80 scripts fired `error`
   // while the same URL answered 200 a moment later). So an assembled plugin (tools/orca-paket.mjs) carries one
   // stylesheet and one script (`files.bundle`); without a bundle the files are asked for one after another. A load that
