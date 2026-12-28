@@ -16,7 +16,7 @@ orca plugin install mcxinyu/jb-git-orca-plugin
 
 插件会执行代码，因此 Orca 会以 `approval_required` 停下来，列出将授予插件的权限，并打印带 `--approve <fingerprint>` 的同一条命令。请阅读授权内容，然后运行该命令。后续升级：`orca plugin update`。
 
-需要 Orca 1.4.248 或更高版本，以及 `PATH` 中的 `git`。已在 macOS 上开发和测试。
+需要 Orca 1.4.291 或更高版本，以及 `PATH` 中的 `git`。已在 macOS 上开发和测试。
 
 ## 功能
 
@@ -33,7 +33,7 @@ orca plugin install mcxinyu/jb-git-orca-plugin
 - **更新**：当有新版本发布时，⋮ 按钮会显示一个圆点，其菜单中会出现一行 “Update to …”。当你的版本存在某个由新版本修复的严重问题时，会弹出一个对话框提示你更新，每天最多一次。不会有任何锁定：“Later” 会关闭它，面板照常工作。
 - 默认英文（未做选择时会跟随 Orca 的界面语言）；可在每个面板右上角的 ⋮ 菜单中选择 Türkçe 和简体中文，该菜单也会显示已安装的版本。
 - **明暗两种主题，两套皮肤**：跟随 Orca 自身的明/暗界面，或在 ⋮ 菜单的 Appearance 组中选择（设置位于完整 Git 窗口中）：Default Dark、Default Light、IntelliJ Dark、IntelliJ Light。“Follow Orca” 为默认，会随 Orca 主题变化。IntelliJ 皮肤使用 IntelliJ 的 New UI 调色板；Default 皮肤在两种模式下都保留本插件暖色调的表面。
-- **你的编辑器字体**：diff、带 blame 的文件视图和 Console 使用 Orca 文件编辑器的字体族、字号和行高（含 Settings 与编辑器缩放），并在其更改时跟随（Orca 1.4.256 或更高版本；旧版本保留插件自己的字体）。
+- **你的编辑器字体**：diff、带 blame 的文件视图和 Console 使用 Orca 文件编辑器的字体族、字号和行高（含 Settings 与编辑器缩放），并在其更改时跟随。
 - **Orca 的外观**：面板使用 Orca 默认界面字体 Geist，文件图标使用 Orca 自带文件浏览器所绘制的图标。Orca 不会告知插件界面字体或图标主题已更改，因此面板始终显示 Orca 的默认外观。
 
 ## 安全网

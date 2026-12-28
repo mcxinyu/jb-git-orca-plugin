@@ -12042,6 +12042,7 @@ window.Git.ICONS = window.Git.ICONS_DARK;
     }
     function show() {
       if (!stacked()) return;
+      pane.style.transition = '';
       setOpen(true);
       const input = pane.querySelector('.gl-bsearch input');
       if (input) input.focus();
@@ -12068,6 +12069,8 @@ window.Git.ICONS = window.Git.ICONS_DARK;
       mode = L.arrangement(w, h, prev);
       const changed = mode !== prev;
       if (changed) {
+        // Orca may shrink a hidden panel into the wide layout. Animate only after the user opens the drawer.
+        pane.style.transition = stacked() ? 'none' : '';
         root.classList.toggle('narrow', mode === 'narrow');
         root.classList.toggle('medium', mode === 'medium');
         setOpen(false);                            // the drawer starts closed in every arrangement
