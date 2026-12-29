@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>{{PLUGIN_NAME}} {{VERSION}} Release Notes</title>
+<style>
+  :root {
+    --bg: #1b1c20;
+    --panel: #26272c;
+    --panel-2: #2d2e34;
+    --border: #35363d;
+    --text: #ececef;
+    --muted: #9a9ba3;
+    --faint: #6f7078;
+    --accent: #5b9dff;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html, body { width: 1600px; height: 1000px; overflow: hidden; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: "Geist", "Segoe UI", "Microsoft YaHei", "PingFang SC", system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    padding: 56px 80px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .header { display: flex; align-items: center; gap: 24px; }
+  .icon-tile {
+    width: 64px; height: 64px; border-radius: 16px;
+    background: var(--panel-2); border: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: center; flex: none;
+  }
+  .icon-tile img { width: 38px; height: 38px; }
+  .title-block { display: flex; flex-direction: column; gap: 8px; }
+  .name-row { display: flex; align-items: center; gap: 18px; }
+  .name { font-size: 40px; font-weight: 700; letter-spacing: 0.2px; }
+  .version-pill {
+    font-size: 22px; font-weight: 600; color: var(--accent);
+    background: rgba(91, 157, 255, 0.12); border: 1px solid rgba(91, 157, 255, 0.35);
+    padding: 6px 16px; border-radius: 999px;
+  }
+  .subtitle { font-size: 22px; color: var(--muted); }
+  .header-right { margin-left: auto; text-align: right; display: flex; flex-direction: column; gap: 10px; }
+  .date { font-size: 23px; color: var(--text); font-weight: 500; }
+  .engines { font-size: 19px; color: var(--faint); }
+
+  .section-label {
+    margin-top: 30px; font-size: 21px; letter-spacing: 2.5px;
+    text-transform: uppercase; color: var(--faint);
+    display: flex; align-items: center; gap: 14px;
+  }
+  .section-label::after { content: ""; flex: 1; height: 1px; background: var(--border); }
+
+  .cards { margin-top: 22px; display: flex; flex-direction: column; gap: 22px; }
+  .card {
+    background: var(--panel); border: 1px solid var(--border); border-radius: 22px;
+    padding: 28px 34px;
+  }
+  .card-head { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
+  .chip {
+    font-size: 21px; font-weight: 600; color: var(--text);
+    background: var(--panel-2); border: 1px solid var(--border);
+    padding: 7px 18px; border-radius: 12px;
+  }
+  .card-head .hint { font-size: 19px; color: var(--faint); }
+
+  ul.changes { list-style: none; display: flex; flex-direction: column; gap: 16px; }
+  ul.changes li {
+    display: flex; gap: 18px; align-items: flex-start;
+    font-size: 25px; line-height: 1.55; color: var(--text);
+  }
+  .dot { width: 12px; height: 12px; border-radius: 50%; background: var(--accent); margin-top: 14px; flex: none; }
+  .mono { color: var(--muted); }
+
+  .rows { display: flex; flex-direction: column; gap: 14px; }
+  .row {
+    display: flex; align-items: center; gap: 22px;
+    background: var(--panel-2); border: 1px solid var(--border); border-radius: 16px;
+    padding: 16px 24px; font-size: 23px;
+  }
+  .row .field { flex: none; width: 150px; color: var(--faint); font-size: 20px; }
+  .row .value { color: var(--text); }
+  .row .value .zh { color: var(--muted); }
+
+  .footer {
+    margin-top: auto; display: flex; align-items: center; justify-content: space-between;
+    font-size: 19px; color: var(--faint);
+  }
+  .footer .repo { color: var(--muted); }
+</style>
+</head>
+<body>
+
+  <div class="header">
+    {{ICON_BLOCK}}
+    <div class="title-block">
+      <div class="name-row">
+        <span class="name">{{PLUGIN_NAME}}</span>
+        <span class="version-pill">v{{VERSION}}</span>
+      </div>
+      <div class="subtitle">{{TAGLINE}}</div>
+    </div>
+    <div class="header-right">
+      <div class="date">{{DATE}}</div>
+      <div class="engines">{{ENGINES}}</div>
+    </div>
+  </div>
+
+  <div class="section-label">{{SECTION_LABEL}}</div>
+
+  <div class="cards">
+    {{CARDS}}
+  </div>
+
+  <div class="footer">
+    <span>{{FOOTER_LEFT}}</span>
+    <span class="repo">{{REPO}}</span>
+  </div>
+
+</body>
+</html>

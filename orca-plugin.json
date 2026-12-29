@@ -17,6 +17,11 @@
   },
   "screenshots": [
     {
+      "path": "hosts/orca/media/release-notes-0.2.2.webp",
+      "alt": "0.2.2 版本更新卡片：描述、截图 alt/说明、面板与命令标题、状态栏提示中文化，版本升至 0.2.2（Release notes: Chinese localization of descriptions, alt/captions, titles, tooltip）",
+      "caption": "What's new in JB Git 0.2.2（JB Git 0.2.2 版本更新内容）"
+    },
+    {
       "path": "hosts/orca/media/sidebar.webp",
       "alt": "Right sidebar: Commit with ticked changes and a message; Log with history, files and Branches drawer（右侧边栏：提交已勾选的修改并填写提交信息；日志面板包含提交历史、文件以及分支抽屉面板",
       "caption": "Commit and Log panels in the right sidebar（右侧边栏中的 Commit 与 Log 面板）"
