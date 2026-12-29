@@ -3,44 +3,107 @@
   "execution": "trusted-worker",
   "id": "jb-git-panel",
   "name": "JB Git",
-  "version": "0.2.1",
-  "description": "IntelliJ IDEA-style Git: commit, Log graph, diffs and blame.",
-  "author": { "name": "JB Git" },
+  "version": "0.2.2",
+  "description": "IntelliJ IDEA-style Git: commit, Log graph, diffs and blame.（IntelliJ IDEA 风格 Git：提交、Log 提交图、差异对比与 blame 行标注。）",
+  "author": {
+    "name": "JB Git"
+  },
   "license": "MIT",
   "repository": "https://github.com/mcxinyu/jb-git-orca-plugin",
   "icon": "hosts/orca/icons/git.png",
-  "cover": { "path": "hosts/orca/media/cover.webp", "alt": "The commit graph of the Log panel with coloured branch lanes and ref labels, beside the Commit panel's ticked local changes" },
+  "cover": {
+    "path": "hosts/orca/media/cover.webp",
+    "alt": "The commit graph of the Log panel with coloured branch lanes and ref labels, beside the Commit panel's ticked local changes（日志面板的提交图带有彩色分支与引用标签，位于提交面板已勾选的本地变更旁）"
+  },
   "screenshots": [
-    { "path": "hosts/orca/media/sidebar.webp", "alt": "Right sidebar panels: Commit with changes ticked and a message; Log with the commit history and a selected commit's files; Log with its Branches drawer", "caption": "Commit and Log panels in the right sidebar" },
-    { "path": "hosts/orca/media/diff-tab.webp", "alt": "A commit's change to a TypeScript file, side by side, in a tab of Orca's center area opened from the Log panel", "caption": "A diff opens as a tab in the center" },
-    { "path": "hosts/orca/media/stash.webp", "alt": "Right sidebar Commit panel: the Stash tab with two stashes and one's files; the Worktrees list; a linked worktree shown with Back", "caption": "Stash tab and worktrees in the Commit panel" }
+    {
+      "path": "hosts/orca/media/sidebar.webp",
+      "alt": "Right sidebar: Commit with ticked changes and a message; Log with history, files and Branches drawer（右侧边栏：提交已勾选的修改并填写提交信息；日志面板包含提交历史、文件以及分支抽屉面板",
+      "caption": "Commit and Log panels in the right sidebar（右侧边栏中的 Commit 与 Log 面板）"
+    },
+    {
+      "path": "hosts/orca/media/diff-tab.webp",
+      "alt": "A commit's change to a TypeScript file, side by side, in a tab of Orca's center area opened from the Log panel（在从日志面板打开的编辑区域标签页中，并排展示某次提交对 TypeScript 文件所做的修改）",
+      "caption": "A diff opens as a tab in the center（差异内容会在中间区域以标签页形式打开）"
+    },
+    {
+      "path": "hosts/orca/media/stash.webp",
+      "alt": "Commit panel: Stash tab with two stashes and files; Worktrees list; a linked worktree with Back（提交面板：储藏标签页，包含两条储藏记录与文件；工作树列表；一个带返回功能的关联工作树）",
+      "caption": "Stash tab and worktrees in the Commit panel（提交面板中的暂存标签页与工作树）"
+    }
   ],
-  "engines": { "orca": ">=1.4.291" },
+  "engines": {
+    "orca": ">=1.4.291"
+  },
   "main": "hosts/orca/worker.mjs",
   "pluginApi": 1,
   "capabilities": [
-    { "kind": "workspace:read" },
-    { "kind": "workspace:write" }
+    {
+      "kind": "workspace:read"
+    },
+    {
+      "kind": "workspace:write"
+    }
   ],
   "contributes": {
     "panels": [
-      { "id": "commit", "title": "Commit", "icon": "check", "entry": "hosts/orca/panels/commit.html", "ui": "html", "whenHidden": "keep" },
-      { "id": "log", "title": "Log", "icon": "branch", "entry": "hosts/orca/panels/log.html", "ui": "html", "whenHidden": "keep" }
+      {
+        "id": "commit",
+        "title": "Commit（提交）",
+        "icon": "check",
+        "entry": "hosts/orca/panels/commit.html",
+        "ui": "html",
+        "whenHidden": "keep"
+      },
+      {
+        "id": "log",
+        "title": "Log（日志）",
+        "icon": "branch",
+        "entry": "hosts/orca/panels/log.html",
+        "ui": "html",
+        "whenHidden": "keep"
+      }
     ],
     "customEditors": [
-      { "id": "view", "title": "JB Git", "extensions": [".gitpanel"], "entry": "hosts/orca/panels/editor.html", "priority": "default", "icon": "hosts/orca/icons/git.png" }
+      {
+        "id": "view",
+        "title": "JB Git",
+        "extensions": [
+          ".gitpanel"
+        ],
+        "entry": "hosts/orca/panels/editor.html",
+        "priority": "default",
+        "icon": "hosts/orca/icons/git.png"
+      }
     ],
     "newFiles": [
-      { "id": "git", "title": "Git", "extension": ".gitpanel", "icon": "hosts/orca/icons/git.png" }
+      {
+        "id": "git",
+        "title": "Git",
+        "extension": ".gitpanel",
+        "icon": "hosts/orca/icons/git.png"
+      }
     ],
     "commands": [
-      { "id": "showGitPanel", "title": "JB Git: Show Log Panel", "when": "workspace" }
+      {
+        "id": "showGitPanel",
+        "title": "JB Git: Show Log Panel（JB Git：显示 Log 面板）",
+        "when": "workspace"
+      }
     ],
     "events": [
-      { "on": "workspace.changed" }
+      {
+        "on": "workspace.changed"
+      }
     ],
     "statusBarItems": [
-      { "id": "repository", "text": "Git", "icon": "branch", "tooltip": "JB Git: the repository of the focused workspace", "command": "showGitPanel" }
+      {
+        "id": "repository",
+        "text": "Git",
+        "icon": "branch",
+        "tooltip": "JB Git: the repository of the focused workspace（JB Git：聚焦工作区的代码仓库）",
+        "command": "showGitPanel"
+      }
     ]
   }
 }
