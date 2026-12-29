@@ -21,7 +21,7 @@ The plugin runs code, so Orca stops with `approval_required`, lists what the plu
 same command with `--approve <fingerprint>`. Read the grants, then run that command. Later versions:
 `orca plugin update`.
 
-Needs Orca 1.4.248 or newer and `git` on the `PATH`. Developed and tested on macOS.
+Needs Orca 1.4.291 or newer and `git` on the `PATH`. Developed and tested on macOS.
 
 ## What you get
 
@@ -62,8 +62,7 @@ Needs Orca 1.4.248 or newer and `git` on the `PATH`. Developed and tested on mac
   "Follow Orca" is the default and changes with Orca's theme. The IntelliJ skins use IntelliJ's New UI palettes; the
   Default skins keep this plugin's warm surfaces in both schemes.
 - **Your editor font**: diffs, the file view with blame and the Console use the font family, size and line height of
-  Orca's file editor (Settings, editor zoom included) and follow it when it changes (Orca 1.4.256 or newer; older
-  versions keep the plugin's own font).
+  Orca's file editor (Settings, editor zoom included) and follow it when it changes.
 - **Orca's look**: the panels are set in Geist, Orca's default interface font, and file icons are the ones Orca's own
   file explorer draws. Orca does not tell plugins about a changed interface font or an installed icon theme, so the
   panels always show Orca's defaults.
