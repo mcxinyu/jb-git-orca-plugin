@@ -3,7 +3,7 @@
   "execution": "trusted-worker",
   "id": "jb-git-panel",
   "name": "JB Git",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "IntelliJ IDEA-style Git: commit, Log graph, diffs and blame.",
   "author": { "name": "JB Git" },
   "license": "MIT",
